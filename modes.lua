@@ -1,22 +1,28 @@
 Slayer.GamemodeMT = {
-    CheckProgress = function(client: Client)
+    CheckProgress = function(self, client: Client)
         GameServer:ChatMessage("Progress unimplemented")
     end,
-    Finish = function (clientEnder: Client)
+    Finish = function (self, winner: Client)
         GameServer:ChatMessage("Finish unimplemented")
         Slayer:End()
     end,
+
+    EarlyFinish = function ()
+        GameServer:ChatMessage("Early Finish unimplemented")
+    end,
+
+    Reset = function (self)
+        GameServer:ChatMessage("Reset unimplemented")
+    end
 }
 
-local deathmatch = {
-    fragLimit = 
-}
+local deathmatch = exec("./modes/deathmatch.lua")
+local lastManStanding = exec("./modes/last_man_standing.lua")
 
-deathmatch = setmetatable(deathmatch, Slayer.GamemodeMT)
 
 function Slayer:CurrentGamemode()
     local modes = {
-        lastManStanding = Slayer.GamemodeMT,
+        lastManStanding = lastManStanding,
         captureTheFlag = Slayer.GamemodeMT,
         deathmatch = deathmatch,
         teamDeathmatch = Slayer.GamemodeMT,
