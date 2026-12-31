@@ -46,31 +46,48 @@ function Slayer:End()
     if not self.roundSchedule then return end
     local endTimeSeconds = 5
     GameServer:ChatMessage("Round " .. Color.rgb(0, 1, 0).. "#".. self.currentRoundData.round.. Color.WHITE .. " has ended. Restarting...")
-    self:Countdown("before round resets.", true, endTimeSeconds, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
     self.roundSchedule:Cancel()
     self.roundSchedule = nil
-    for k, _ in self.countdownSchedules do
-        for _, v in self.countdownSchedules[k] do
-            v:Cancel()
+    
+    for message,_ in self.countdownSchedules do
+        for _, cd in self.countdownSchedules[message] do
+            if cd then
+                cd:Cancel()
+            end
         end
     end
+    self:Countdown("before round resets.", true, endTimeSeconds, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+
+    self.currentRoundData.status = "ended"
     schedule(endTimeSeconds, function ()
         for client, _ in self.currentRoundData.currentPlayers do
             self.currentRoundData[client] = true
             client.slayerLives = self.roundLives
-            self.currentRoundData.isOngoing = false
+            local player = client:GetPlayerEntity()
+            if player then
+                player:Despawn()
+            end
             client:RequestRespawn()
         end
+        self:Start()
     end)
 end
 
 function Slayer:IsRoundCurrentlyGoing()
-    return self.currentRoundData.isOngoing
+    return self.currentRoundData.status == "ongoing"
+end
+
+function Slayer:GetRoundStatus()
+    return self.currentRoundData.status
 end
 
 function Slayer:Start()
+    if self.roundSchedule then
+        error("Slayer: The round is already running")
+        return
+    end
     self:Countdown("before round ends.", false, nil, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 30, 45, 60)
-    self.currentRoundData.isOngoing = true
+    self.currentRoundData.status = "ongoing"
     self.currentRoundData.round += 1
     self.roundSchedule = schedule(self.maxRoundTime, Slayer.End, self)
 end

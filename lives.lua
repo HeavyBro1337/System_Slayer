@@ -1,4 +1,5 @@
 Client.RespawnPlayer:Connect("SlayerRegistration", "after", function (hook: HookRunner)
+    if not player then return hook(player) end
     local client = player:GetClient()
     Slayer:RegisterLivePlayer(client)
 
@@ -30,7 +31,7 @@ end)
 
 
 Client.RespawnPlayer:Connect("SlayerLives", 'before', function(hook: HookRunner, player: Entity)
-    if not Slayer:IsRoundCurrentlyGoing() then 
+    if Slayer:GetRoundStatus() == "stopped" then 
         return hook(player) 
     end
     
@@ -46,7 +47,6 @@ Client.RespawnPlayer:Connect("SlayerLives", 'before', function(hook: HookRunner,
             return hook(player)
         else
             client:CenterPrint( Color.rgb(1, 0, 0).. "You have no lives left. You can respawn in the next round.", Replicate.clients(client.id))
-
         end
     end
 end)

@@ -5,7 +5,7 @@ return {
     alwaysChatMessageTimeLeft = Preferences.slayerAlwaysUseChatBox:Get(),
     currentRoundData = {
         round = 0,
-        isOngoing = false,
+        status = "stopped",
         spectators = {},
         currentPlayers = {},
     },
