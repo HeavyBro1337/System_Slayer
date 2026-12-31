@@ -45,6 +45,22 @@ function Slayer:MarkDeadPlayer(c: Client)
     end
 end
 
+function Slayer:Stop()
+    if self.roundSchedule then
+        self.roundSchedule:Cancel()
+        self.roundSchedule = nil
+    end
+    self.currentRoundData.status = "stopped"
+    
+    for message,_ in self.countdownSchedules do
+        for _, cd in self.countdownSchedules[message] do
+            if cd then
+                cd:Cancel()
+            end
+        end
+    end
+end
+
 function Slayer:End()
     local endTimeSeconds = 5
     GameServer:ChatMessage("Round " .. Color.rgb(0, 1, 0).. "#".. self.currentRoundData.round.. Color.WHITE .. " has ended. Restarting...")
