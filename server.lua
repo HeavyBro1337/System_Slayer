@@ -69,3 +69,11 @@ function Slayer:Start()
     self.currentRoundData.round += 1
     self.roundSchedule = schedule(self.maxRoundTime, Slayer.End, self)
 end
+
+for _,v in {Preferences.slayerAlwaysUseChatBox, Preferences.slayerLivesAmount, Preferences.slayerRoundTimeSeconds} do
+    v:Connect("Slayer", "after", function (hook: HookRunner, value, oldValue)
+        exec("./lives.lua")
+        Slayer:Refresh()
+        return hook(value, oldValue)
+    end)
+end
