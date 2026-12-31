@@ -58,7 +58,9 @@ function teamDeathmatch:Reset()
 
     for _,team in teams do
         self.teams[team] = {}
-        Team.new(team)
+        if not Teams[team] then
+            Team.new(team)
+        end
     end
     local maxTeams = #teams
     local currentTeam = 1
