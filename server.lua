@@ -1,8 +1,5 @@
 Slayer = Slayer or exec("./init.lua")
-exec("./modes.lua")
-exec("./spectator.lua")
-exec("./lives.lua")
-exec("./time.lua")
+
 
 function Slayer:Refresh()
     local newSlayer = exec("./init.lua")
@@ -29,6 +26,9 @@ function Slayer:Refresh()
 end
 
 function Slayer:RegisterLivePlayer(c: Client)
+    if not c then
+        return
+    end
     self.currentRoundData.currentPlayers[c] = true
 end
 
@@ -39,16 +39,18 @@ function Slayer:MarkDeadPlayer(c: Client)
         if isLive then
             continue
         end
+        self.OnRoundEndedEarly()
         self:End()
     end
-end 
+end
 
 function Slayer:End()
-    if not self.roundSchedule then return end
     local endTimeSeconds = 5
     GameServer:ChatMessage("Round " .. Color.rgb(0, 1, 0).. "#".. self.currentRoundData.round.. Color.WHITE .. " has ended. Restarting...")
-    self.roundSchedule:Cancel()
-    self.roundSchedule = nil
+    if self.roundSchedule then
+        self.roundSchedule:Cancel()
+        self.roundSchedule = nil
+     end
     
     for message,_ in self.countdownSchedules do
         for _, cd in self.countdownSchedules[message] do
@@ -62,7 +64,7 @@ function Slayer:End()
     self.currentRoundData.status = "ended"
     schedule(endTimeSeconds, function ()
         for client, _ in self.currentRoundData.currentPlayers do
-            self.currentRoundData[client] = true
+            self.currentRoundData.currentPlayers[client] = true
             client.slayerLives = self.roundLives
             local player = client:GetPlayerEntity()
             if player then
@@ -93,9 +95,16 @@ function Slayer:Start()
     if self.maxRoundTime > 0 then
         self.roundSchedule = schedule(self.maxRoundTime, Slayer.End, self)
     end
+
+    self:CurrentGamemode():Reset()
 end
 Preference.OnChange:Connect("Slayer", "after", function (hook)
-    exec("./lives.lua")
     Slayer:Refresh()
     return hook()
 end)
+
+exec("./hooks.lua")
+exec("./spectator.lua")
+exec("./lives.lua")
+exec("./time.lua")
+exec("./modes.lua")
