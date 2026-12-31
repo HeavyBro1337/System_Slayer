@@ -67,6 +67,7 @@ function teamDeathmatch:Reset()
         currentTeam = currentTeam % maxTeams + 1
         local t = teams[currentTeam]
         local player = client:GetPlayerEntity()
+        client:SetTeam(Teams[t])
         player.Team = Teams[t]
         GameServer:ChatMessage("You're in \"".. t .."\" team.", Replicate.clients(client.id))
     end
