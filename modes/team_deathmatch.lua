@@ -58,6 +58,7 @@ function teamDeathmatch:Reset()
 
     for _,team in teams do
         self.teams[team] = {}
+        Team.new(team)
     end
     local maxTeams = #teams
     local currentTeam = 1
@@ -66,7 +67,7 @@ function teamDeathmatch:Reset()
         currentTeam = currentTeam % maxTeams + 1
         local t = teams[currentTeam]
         local player = client:GetPlayerEntity()
-        player.Team = Team.new(t)
+        player.Team = Teams[t]
         client.slayerTeam = t
         GameServer:ChatMessage("You're in \"".. t .."\" team.")
     end
