@@ -4,11 +4,6 @@ function Slayer:Restart()
     self = exec("./init.lua")
 end
 
-Preference.OnChange:Connect("after", function()
-    GameServer:ChatMessage(Color.rgb(0, 1, 0).." preferences updated. Restarting slayer.")
-    Slayer:Restart()
-end)
-
 local function timeLeftWarn(remainingTime: number, centerPrint: boolean?)
     local sec = if remainingTime == 1 then "second" else "seconds"
     local message = Color.rgb(1, 0, 1) .. remainingTime .. " " .. sec .. Color.WHITE ..  " left before round ends."
