@@ -1,0 +1,9 @@
+{
+  "name": "Slayer",
+  "version": "1.0.0",
+  "authors": ["Heavy Bro"],
+  "summary": "Mini-game system.",
+  "description": "Create & Configure round-based mini-games!",
+  "tags": ["item", "system", "slayer", "minigame"],
+  "repository": "https://example.com"
+}
