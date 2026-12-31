@@ -68,6 +68,7 @@ function teamDeathmatch:Reset()
         -- currentTeam += 1
         currentTeam = currentTeam % maxTeams + 1
         local t = teams[currentTeam]
+        print(t)
         local player = client:GetPlayerEntity()
         client:SetTeam(Teams[t])
         player.Team = Teams[t]
