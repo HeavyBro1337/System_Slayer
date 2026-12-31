@@ -57,7 +57,6 @@ function teamDeathmatch:Reset()
     local teams = parseTeams()
 
     for _,team in teams do
-        self.teams[team] = {}
         if not Teams[team] then
             Team.new(team)
         end
@@ -65,10 +64,8 @@ function teamDeathmatch:Reset()
     local maxTeams = #teams
     local currentTeam = 1
     for client,_ in Slayer.currentRoundData.currentPlayers do
-        -- currentTeam += 1
         currentTeam = currentTeam % maxTeams + 1
         local t = teams[currentTeam]
-        print(t)
         local player = client:GetPlayerEntity()
         client:SetTeam(Teams[t])
         player.Team = Teams[t]
