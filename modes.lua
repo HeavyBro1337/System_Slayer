@@ -18,14 +18,14 @@ Slayer.GamemodeMT = {
 
 local deathmatch = exec("./modes/deathmatch.lua")
 local lastManStanding = exec("./modes/last_man_standing.lua")
-
+local teamDeathmatch = exec("./modes/team_deathmatch.lua")
 
 function Slayer:CurrentGamemode()
     local modes = {
         lastManStanding = lastManStanding,
         captureTheFlag = Slayer.GamemodeMT,
         deathmatch = deathmatch,
-        teamDeathmatch = Slayer.GamemodeMT,
+        teamDeathmatch = teamDeathmatch,
     }
 
     return modes[self.gameType]

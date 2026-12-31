@@ -1,10 +1,11 @@
 
 local teamDeathmatch = {
+    teams = {},
     fragLimit = Preferences.slayerDeathmatchFragLimit:Get()
 }
 
 local function parseTeams()
-    local teams = string.Preferences.slayerTeams:Get()
+    local teams = Preferences.slayerTeams:Get()
     local lines = {}
 
     for line in string.gmatch(teams, "[^,]+") do
@@ -64,8 +65,10 @@ function teamDeathmatch:Reset()
         currentTeam += 1
         currentTeam = currentTeam % maxTeams + 1
         local t = teams[currentTeam]
-        local player = client:GetPlayerEntity().Team = Team.new(t)
-        client.slayerTeam = t`
+        local player = client:GetPlayerEntity()
+        player.Team = Team.new(t)
+        client.slayerTeam = t
+        GameServer:ChatMessage("You're in \"".. t .."\" team.")
     end
 
     Entity.OnDeath:Connect("SlayerDeathmatchMode", "after", function (hook: HookRunner, damage, client)
@@ -76,7 +79,7 @@ function teamDeathmatch:Reset()
     end)
 
     self.fragLimit = Preferences.slayerDeathmatchFragLimit:Get()
-    GameServer:ChatMessage(Color.rgb(1, 0, 0) .. "Deathmatch. Frags to win:" .. self.fragLimit)
+    GameServer:ChatMessage(Color.rgb(1, 0, 0) .. "Team Deathmatch. Frags for a team to win: " .. self.fragLimit)
 end
 
 setmetatable(teamDeathmatch, Slayer.GamemodeMT)

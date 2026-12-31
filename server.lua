@@ -1,4 +1,5 @@
 Slayer = Slayer or exec("./init.lua")
+exec("./modes.lua")
 
 
 function Slayer:Refresh()
@@ -107,4 +108,3 @@ exec("./hooks.lua")
 exec("./spectator.lua")
 exec("./lives.lua")
 exec("./time.lua")
-exec("./modes.lua")

@@ -27,9 +27,10 @@ Preference.dropdown({
 Preference.text({
     name = "slayerTeams",
     uiName = "Teams (Team Deathmatch)",
-    default = "Red,Green",
+    uiSubcategory = SLAYER_SUBCATEGORY,
+    default = "Red Team,Blue Team",
     placeholder = "Red Team, Blue Team, Green Team",
-    description = "Comma-separated team names."
+    description = "Comma-separated team names.",
 })
 
 Preference.number({
