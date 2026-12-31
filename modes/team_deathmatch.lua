@@ -68,8 +68,7 @@ function teamDeathmatch:Reset()
         local t = teams[currentTeam]
         local player = client:GetPlayerEntity()
         player.Team = Teams[t]
-        client.slayerTeam = t
-        GameServer:ChatMessage("You're in \"".. t .."\" team.")
+        GameServer:ChatMessage("You're in \"".. t .."\" team.", Replicate.clients(client.id))
     end
 
     Entity.OnDeath:Connect("SlayerDeathmatchMode", "after", function (hook: HookRunner, damage, client)

@@ -89,6 +89,9 @@ function Slayer:End()
             end
             client:RequestRespawn()
         end
+        if self.roundSchedule then
+            self.roundSchedule = nil
+        end
         self:Start()
     end)
 end
