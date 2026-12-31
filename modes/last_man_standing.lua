@@ -1,10 +1,6 @@
 local lastManStanding = {}
 
-function lastManStanding:CheckProgress(client)
-    if not client then return end
-    if client.score >= self.fragLimit then
-        self:Finish(client)
-    end
+function lastManStanding:CheckProgress()
 end
 
 function lastManStanding:Finish(winner)
@@ -21,15 +17,14 @@ function lastManStanding:Reset()
         c.score = 0
     end
 
-    Entity.OnDeath:Connect("SlayerDeathmatchMode", "after", function (hook: HookRunner, damage, client)
+    Entity.OnDeath:Connect("SlayerLastManStandingMode", "after", function (hook: HookRunner, damage, client)
         if damage then
             self:CheckProgress(damage.attackerClient)
         end
         return hook(damage, client)
     end)
 
-    self.fragLimit = Preferences.slayerDeathmatchFragLimit:Get()
-    GameServer:ChatMessage(Color.rgb(1, 0, 0) .. "Deathmatch. The frag limit is " .. self.fragLimit)
+    GameServer:ChatMessage(Color.rgb(1, 0, 0) .. "Last Man Standing. Only one player alive wins.")
 end
 
 setmetatable(lastManStanding, Slayer.GamemodeMT)
