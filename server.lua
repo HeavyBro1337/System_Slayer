@@ -49,6 +49,11 @@ function Slayer:End()
     self:Countdown("before round resets.", true, endTimeSeconds, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
     self.roundSchedule:Cancel()
     self.roundSchedule = nil
+    for k, _ in self.countdownSchedules do
+        for _, v in self.countdownSchedules[k] do
+            v:Cancel()
+        end
+    end
     schedule(endTimeSeconds, function ()
         for client, _ in self.currentRoundData.currentPlayers do
             self.currentRoundData[client] = true
@@ -69,11 +74,8 @@ function Slayer:Start()
     self.currentRoundData.round += 1
     self.roundSchedule = schedule(self.maxRoundTime, Slayer.End, self)
 end
-
-for _,v in {Preferences.slayerAlwaysUseChatBox, Preferences.slayerLivesAmount, Preferences.slayerRoundTimeSeconds} do
-    v:Connect("Slayer", "after", function (hook: HookRunner, value, oldValue)
-        exec("./lives.lua")
-        Slayer:Refresh()
-        return hook(value, oldValue)
-    end)
-end
+Preference.OnChange:Connect("Slayer", "after", function (hook)
+    exec("./lives.lua")
+    Slayer:Refresh()
+    return hook()
+end)
