@@ -16,9 +16,15 @@ Preference.number({
     step = 1,
 })
 
-Preference.toggle({
-    name = "slayerAlwaysUseChatBox",
+Preference.dropdown({
+    name = "slayerGameType",
     uiSubcategory = "Slayer",
-    uiName = "Always Use Chat box",
-    default = false,
+    uiName = "Game Type",
+    default = "lastManStanding",
+    options = {
+        { value = "lastManStanding", uiName = "Last Man Standing", },
+        { value = "captureTheFlag",  uiName = "Capture the Flag", },
+        { value = "deathmatch",      uiName = "Deathmatch", },
+        { value = "teamDeathmatch",  uiName = "Team Deathmatch", },
+    },
 })
