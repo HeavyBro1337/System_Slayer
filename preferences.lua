@@ -26,7 +26,7 @@ Preference.dropdown({
 
 Preference.number({
     name = "slayerDeathmatchFragLimit",
-    uiName = "Frag Limit (Deathmatch)",
+    uiName = "Frag to win (Deathmatch)",
     uiSubcategory = SLAYER_SUBCATEGORY,
     default = 10,
     min = -1,
@@ -35,7 +35,7 @@ Preference.number({
 
 Preference.number({
     name = "slayerCTFFLagLimit",
-    uiName = "Flags Limit (CTF)",
+    uiName = "Flags to win (CTF)",
     uiSubcategory = SLAYER_SUBCATEGORY,
     default = 3,
     min = 1,
