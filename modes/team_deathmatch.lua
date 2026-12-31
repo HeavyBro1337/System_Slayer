@@ -9,7 +9,7 @@ local function parseTeams()
     local lines = {}
 
     for line in string.gmatch(teams, "[^,]+") do
-        line = line:match("^%s*(.-)%s*$") -- убираем пробелы по краям
+        line = line:match("^%s*(.-)%s*$")
         if line ~= "" then
             lines[#lines + 1] = line
         end
