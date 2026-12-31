@@ -1,4 +1,5 @@
 Slayer = Slayer or exec("./init.lua")
+exec("./lives.lua")
 
 function Slayer:Restart()
     self = exec("./init.lua")
