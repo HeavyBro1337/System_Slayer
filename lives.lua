@@ -1,9 +1,9 @@
-Client.RespawnPlayer:Connect("SlayerRegistration", "after", function (hook: HookRunner)
+Client.RespawnPlayer:Connect("SlayerRegistration", "after", function (hook: HookRunner, player)
     if not player then return hook(player) end
     local client = player:GetClient()
     Slayer:RegisterLivePlayer(client)
 
-    return hook(player)
+    return hook(self)
 end)
 
 if Slayer.roundLives < 0 then
