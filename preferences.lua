@@ -1,24 +1,19 @@
-Preference.number({
-    name = "slayerRoundTimeSeconds",
-    uiName = "Round Time Limit (Seconds)",
-    uiSubcategory = "Slayer",
-    default = 120,
-    min = -1,
-    step = 1,
-})
+const SLAYER_SUBCATEGORY = "Mini-game"
 
 Preference.number({
-    name = "slayerLivesAmount",
-    uiName = "Lives amount",
-    uiSubcategory = "Slayer",
-    default = -1,
-    min = -1,
+    name = "slayerRoundTimeSeconds",
+    uiName = "Round Time Limit",
+    uiSubcategory = SLAYER_SUBCATEGORY,
+    default = 120,
+    min = 0,
     step = 1,
+    suffix = "s",
 })
+
 
 Preference.dropdown({
     name = "slayerGameType",
-    uiSubcategory = "Slayer",
+    uiSubcategory = SLAYER_SUBCATEGORY,
     uiName = "Game Type",
     default = "lastManStanding",
     options = {
@@ -27,4 +22,31 @@ Preference.dropdown({
         { value = "deathmatch",      uiName = "Deathmatch", },
         { value = "teamDeathmatch",  uiName = "Team Deathmatch", },
     },
+})
+
+Preference.number({
+    name = "slayerDeathmatchFragLimit",
+    uiName = "Frag Limit (Deathmatch)",
+    uiSubcategory = SLAYER_SUBCATEGORY,
+    default = 10,
+    min = -1,
+    step = 1,
+})
+
+Preference.number({
+    name = "slayerCTFFLagLimit",
+    uiName = "Flags Limit (CTF)",
+    uiSubcategory = SLAYER_SUBCATEGORY,
+    default = 3,
+    min = 1,
+    step = 1,
+})
+
+Preference.number({
+    name = "slayerLivesAmount",
+    uiName = "Lives amount (Last Man Standing)",
+    uiSubcategory = SLAYER_SUBCATEGORY,
+    default = -1,
+    min = -1,
+    step = 1,
 })

@@ -1,4 +1,5 @@
 Slayer = Slayer or exec("./init.lua")
+exec("./modes.lua")
 exec("./spectator.lua")
 exec("./lives.lua")
 exec("./time.lua")
@@ -89,7 +90,9 @@ function Slayer:Start()
     self:Countdown("before round ends.", false, nil, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 30, 45, 60)
     self.currentRoundData.status = "ongoing"
     self.currentRoundData.round += 1
-    self.roundSchedule = schedule(self.maxRoundTime, Slayer.End, self)
+    if self.maxRoundTime > 0 then
+        self.roundSchedule = schedule(self.maxRoundTime, Slayer.End, self)
+    end
 end
 Preference.OnChange:Connect("Slayer", "after", function (hook)
     exec("./lives.lua")
