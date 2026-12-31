@@ -24,9 +24,17 @@ Preference.dropdown({
     },
 })
 
+Preference.text({
+    name = "slayerTeams",
+    uiName = "Teams (Team Deathmatch)",
+    default = "Red,Green",
+    placeholder = "Red Team, Blue Team, Green Team",
+    description = "Comma-separated team names."
+})
+
 Preference.number({
     name = "slayerDeathmatchFragLimit",
-    uiName = "Frag to win (Deathmatch)",
+    uiName = "Frags to win (Deathmatch)",
     uiSubcategory = SLAYER_SUBCATEGORY,
     default = 10,
     min = -1,

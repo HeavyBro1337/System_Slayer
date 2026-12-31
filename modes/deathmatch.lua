@@ -48,7 +48,7 @@ function deathmatch:Reset()
     end)
 
     self.fragLimit = Preferences.slayerDeathmatchFragLimit:Get()
-    GameServer:ChatMessage(Color.rgb(1, 0, 0) .. "Deathmatch. Frags to win: " .. self.fragLimit)
+    GameServer:ChatMessage(Color.rgb(1, 0, 0) .. "Deathmatch. Frags to win:" .. self.fragLimit)
 end
 
 setmetatable(deathmatch, Slayer.GamemodeMT)
