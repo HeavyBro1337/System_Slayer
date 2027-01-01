@@ -44,14 +44,24 @@ function teamDeathmatch:Reset()
 
     for _,team in teams do
         if not Teams[team.name] then
-            teams.teamComponent = Team.new(team.name)
+            team.teamComponent = Team.new(team.name)
+            team.teamComponent.friendlyFire = team.friendlyFire
         end
     end
     local maxTeams = #teams
     local currentTeam = 1
-    for client,_ in Slayer.currentRoundData.currentPlayers do
+    for client in Slayer.currentRoundData.currentPlayers do
         currentTeam = currentTeam % maxTeams + 1
+
         local t = teams[currentTeam]
+
+        if t.maxPlayers then
+            while t.playerCount and t.playerCount >= t.maxPlayers do
+                currentTeam = currentTeam % maxTeams + 1
+            end
+        end
+        t.playerCount = if t.playerCount then t.playerCount + 1 else 1
+
         local player = client:GetPlayerEntity()
         client.slayerTeamColor = t.color
         client.slayerTeam = t.name
@@ -72,6 +82,9 @@ function teamDeathmatch:Reset()
     Entity.GetSpawnTransform:Connect("SlayerTeamDeathMatchSpawnPoint", "before", function (hook, self)
         if Slayer:IsRoundCurrentlyGoing() or Slayer:GetRoundStatus() == "ended" then
             local client = self:GetClient()
+            if not Slayer.TeamSpawners or not Slayer.TeamSpawners[client.slayerTeam] then
+                return hook(self)
+            end
             local spawners = Slayer.TeamSpawners[client.slayerTeam]
             for _, brick in spawners do
                 return Transform.new(brick.position:ToWorld() + Vec3.Y * 3)

@@ -38,10 +38,11 @@ Preference.list({
         { name = "name", uiName = "Name", control = "text", default = "New Team", maxLength = 24 },
         { name = "color", uiName = "Color", control = "color", default = Color.rgb(1, 1, 1) },
         { name = "friendlyFire", uiName = "Friendly Fire", control = "toggle", default = false },
+        { name = "maxPlayers", uiName = "Max. Players", control = "number", default = 0}
     },
     default = {
-        { name = "Red", color = Color.rgb(1, 0, 0), friendlyFire = false },
-        { name = "Blue", color = Color.rgb(0, 0, 1), friendlyFire = false },
+        { name = "Red", color = Color.rgb(1, 0, 0), friendlyFire = false, maxPlayers = 0 },
+        { name = "Blue", color = Color.rgb(0, 0, 1), friendlyFire = false, maxPlayers = 0 },
     },
     isVisible = function(values) return values.slayerGameType == "teamDeathmatch" end,
 })
