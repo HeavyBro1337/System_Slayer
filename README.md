@@ -1,6 +1,8 @@
 # freebuild Slayer System
 An advanced mini-game system for freebuild.
 
+This is freebuild port of Blockland's [Gamemode_Slayer](https://blockland.online/rtb/addons/3755/slayer)
+
 # Key features
 
 * Lives system - Limit lives amount per player for each round!
