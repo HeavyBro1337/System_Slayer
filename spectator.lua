@@ -1,5 +1,7 @@
 function Slayer:AddSpectator(client: Client)
     table.insert(self.currentRoundData.spectators, client)
+    local camera = client:GetCameraEntity()
+    camera.CameraController.controlMode = CameraControlMode.free
 end
 
 Client.RespawnPlayer:Connect("SlayerSpectator", 'before', function(hook: HookRunner, player: Entity)
