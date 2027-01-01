@@ -4,20 +4,6 @@ local teamDeathmatch = {
     fragLimit = Preferences.slayerDeathmatchFragLimit:Get()
 }
 
-local function parseTeams()
-    local teams = Preferences.slayerTeams:Get()
-    local lines = {}
-
-    for line in string.gmatch(teams, "[^,]+") do
-        line = line:match("^%s*(.-)%s*$")
-        if line ~= "" then
-            lines[#lines + 1] = line
-        end
-    end
-
-    return lines
-end
-
 function teamDeathmatch:CheckProgress(client)
     if not client then return end
     if client.score >= self.fragLimit then
@@ -26,7 +12,7 @@ function teamDeathmatch:CheckProgress(client)
 end
 
 function teamDeathmatch:Finish(winner)
-    GameServer:ChatMessage(winner.username .. " won this round.")
+    GameServer:ChatMessage("Team " .. winner.slayerTeamColor .. winner.slayerTeam .. Color.WHITE .. " won this round.")
     Slayer:End()
 end
 
@@ -54,11 +40,11 @@ function teamDeathmatch:Reset()
         c.score = 0
     end
 
-    local teams = parseTeams()
+    local teams = Preferences.slayerTeams:Get()
 
     for _,team in teams do
-        if not Teams[team] then
-            Team.new(team)
+        if not Teams[team.name] then
+            teams.teamComponent = Team.new(team.name)
         end
     end
     local maxTeams = #teams
@@ -67,9 +53,11 @@ function teamDeathmatch:Reset()
         currentTeam = currentTeam % maxTeams + 1
         local t = teams[currentTeam]
         local player = client:GetPlayerEntity()
-        client:SetTeam(Teams[t])
-        player.Team = Teams[t]
-        GameServer:ChatMessage("You're in \"".. t .."\" team.", Replicate.clients(client.id))
+        client.slayerTeamColor = t.color
+        client.slayerTeam = t.name
+        -- client:SetTeam(t.teamComponent)
+        player.Team = t.teamComponent
+        GameServer:ChatMessage("You're in \"".. t.color .. t.name .. Color.WHITE.."\" team.", Replicate.clients(client.id))
     end
 
     Entity.OnDeath:Connect("SlayerDeathmatchMode", "after", function (hook: HookRunner, damage, client)
@@ -81,6 +69,17 @@ function teamDeathmatch:Reset()
 
     self.fragLimit = Preferences.slayerDeathmatchFragLimit:Get()
     GameServer:ChatMessage(Color.rgb(1, 0, 0) .. "Team Deathmatch. Frags for a team to win: " .. self.fragLimit)
+    Entity.GetSpawnTransform:Connect("SlayerTeamDeathMatchSpawnPoint", "before", function (hook, self)
+        if Slayer:IsRoundCurrentlyGoing() or Slayer:GetRoundStatus() == "ended" then
+            local client = self:GetClient()
+            local spawners = Slayer.TeamSpawners[client.slayerTeam]
+            for _, brick in spawners do
+                return Transform.new(brick.position:ToWorld() + Vec3.Y * 3)
+            end
+        end
+
+        return hook(self)
+    end)
 end
 
 setmetatable(teamDeathmatch, Slayer.GamemodeMT)

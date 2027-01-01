@@ -76,7 +76,7 @@ function Slayer:End()
             end
         end
     end
-    self:Countdown("before round resets.", true, endTimeSeconds, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+    self:Countdown("before round resets.", true, endTimeSeconds, 1, 2, 3, 4, 5)
 
     self.currentRoundData.status = "ended"
     schedule(endTimeSeconds, function ()
@@ -127,3 +127,4 @@ exec("./hooks.lua")
 exec("./spectator.lua")
 exec("./lives.lua")
 exec("./time.lua")
+exec("./bricks.lua")
