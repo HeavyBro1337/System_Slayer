@@ -55,7 +55,7 @@ function teamDeathmatch:Reset()
         local player = client:GetPlayerEntity()
         client.slayerTeamColor = t.color
         client.slayerTeam = t.name
-        -- client:SetTeam(t.teamComponent)
+        client:Entity():SetTeam(t.teamComponent)
         player.Team = t.teamComponent
         GameServer:ChatMessage("You're in \"".. t.color .. t.name .. Color.WHITE.."\" team.", Replicate.clients(client.id))
     end
