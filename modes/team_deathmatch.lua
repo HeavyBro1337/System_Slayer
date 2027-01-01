@@ -45,8 +45,10 @@ function teamDeathmatch:Reset()
     for _,team in teams do
         if not Teams[team.name] then
             team.teamComponent = Team.new(team.name)
-            team.teamComponent.friendlyFire = team.friendlyFire
+        else
+            team.teamComponent = Teams[team.name]
         end
+        team.teamComponent.friendlyFire = team.friendlyFire
     end
     local maxTeams = #teams
     local currentTeam = 1
@@ -95,12 +97,10 @@ function teamDeathmatch:Reset()
     end)
 
     Client.RespawnPlayer:Connect("SlayerAssignTeamColor", "after", function (hook, player)
-        if not Preference.slayerRecolorTorso:Get() then
-            return hook(player)
+        if not Preferences.slayerRecolorTorso:Get() then
+            return hook(hook.inputs[1])
         end
         local client = hook.inputs[1]
-        print("Recoloring player...")
-        print(player)
 
         local torsoSocket = client:GetPlayerEntity().Avatar:GetSocketEntities().TorsoSocket
         local torsoChildren = torsoSocket.Children:Get()
