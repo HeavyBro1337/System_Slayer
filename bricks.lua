@@ -1,12 +1,3 @@
-local teamSpawnPoint = brickTemplate({
-    name = "slayerTeamSpawnPoint",
-    uiName = "Team Spawn Point",
-    shape = Base.BrickShape.cuboid,
-    size = BrickVec3.new(20, 2, 20),
-}, {
-    teamSpawner = true,
-})
-
 local function teamsDropDown() 
     local teams = Preferences.slayerTeams:Get()
 
@@ -56,6 +47,22 @@ brickComponent({
             end
         end
     end
+})
+
+local teamSpawnPointPrefab = BrickPrefab.new({
+    {
+        shape = Base.BrickShape.cuboid,
+        size = BrickVec3.new(20, 2, 20),
+        brickComponents = {
+            BrickComponents.SlayerTeamSpawner.new(),
+        }
+    }
+})
+
+local teamSpawnPoint = brickTemplate({
+    name = "slayerTeamSpawnPoint",
+    uiName = "Team Spawn Point",
+    prefab = teamSpawnPointPrefab
 })
 
 Catalog.insert({
