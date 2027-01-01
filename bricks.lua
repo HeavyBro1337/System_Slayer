@@ -50,13 +50,14 @@ brickComponent({
 })
 
 local teamSpawnPointPrefab = BrickPrefab.new({
-    {
-        shape = Base.BrickShape.cuboid,
-        size = BrickVec3.new(20, 2, 20),
-        brickComponents = {
-            BrickComponents.SlayerTeamSpawner.new(),
-        }
-    }
+        {
+            shape = Base.BrickShape.octagon,
+            size = BrickVec3.new(20, 2, 20),
+            SlayerTeamSpawner = BrickComponents.SlayerTeamSpawner.new(),
+            material = BrickMaterial.blink,
+        },
+}, {
+    takesPaint = true
 })
 
 local teamSpawnPoint = brickTemplate({
