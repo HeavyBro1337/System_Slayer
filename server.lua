@@ -23,6 +23,7 @@ function Slayer:Refresh()
     if not isDifferent then
         warn("Slayer: Nothing has changed.")
     end
+    exec("./bricks.lua")
     print("Slayer: Refreshed successfully")
 end
 
@@ -118,9 +119,9 @@ function Slayer:Start()
 
     self:CurrentGamemode():Reset()
 end
-Preference.OnChange:Connect("Slayer", "after", function (hook)
+Preference.Apply:Connect("Slayer", "after", function (hook, values)
     Slayer:Refresh()
-    return hook()
+    return hook(values)
 end)
 
 exec("./hooks.lua")
