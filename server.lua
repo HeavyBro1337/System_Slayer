@@ -23,6 +23,10 @@ function Slayer:Refresh()
     if not isDifferent then
         warn("Slayer: Nothing has changed.")
     end
+    exec("./hooks.lua")
+    exec("./spectator.lua")
+    exec("./lives.lua")
+    exec("./time.lua")
     exec("./bricks.lua")
     print("Slayer: Refreshed successfully")
 end
