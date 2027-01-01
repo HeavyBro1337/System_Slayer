@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "authors": ["Heavy Bro"],
   "summary": "Mini-game system.",
-  "description": "Create & Configure round-based mini-games!",
+  "description": "An advanced mini-game system for freebuild.",
   "tags": ["item", "system", "slayer", "minigame"],
   "repository": "https://github.com/HeavyBro1337/System_Slayer"
 }
