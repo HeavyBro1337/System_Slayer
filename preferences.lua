@@ -1,9 +1,10 @@
-const SLAYER_SUBCATEGORY = "Mini-game"
+const SLAYER_CATEGORY = "Minigame"
 
 Preference.number({
     name = "slayerRoundTimeSeconds",
     uiName = "Round Time Limit",
-    uiSubcategory = SLAYER_SUBCATEGORY,
+    uiSubcategory = "Rounds",
+    uiCategory = SLAYER_CATEGORY,
     default = 120,
     min = 0,
     step = 1,
@@ -13,7 +14,8 @@ Preference.number({
 
 Preference.dropdown({
     name = "slayerGameType",
-    uiSubcategory = SLAYER_SUBCATEGORY,
+    uiSubcategory = "Rounds",
+    uiCategory = SLAYER_CATEGORY,
     uiName = "Game Type",
     default = "lastManStanding",
     options = {
@@ -24,37 +26,53 @@ Preference.dropdown({
     },
 })
 
-Preference.text({
+Preference.list({
     name = "slayerTeams",
-    uiName = "Teams (Team Deathmatch)",
-    uiSubcategory = SLAYER_SUBCATEGORY,
-    default = "Red Team,Blue Team",
-    placeholder = "Red Team, Blue Team, Green Team",
-    description = "Comma-separated team names.",
+    uiName = "Teams",
+    uiCategory = SLAYER_CATEGORY,
+    uiSubcategory = "Team Deathmatch",
+    entryName = "Team",
+    min = 2,
+    max = 8,
+    fields = {
+        { name = "name", uiName = "Name", control = "text", default = "New Team", maxLength = 24 },
+        { name = "color", uiName = "Color", control = "color", default = Color.rgb(1, 1, 1) },
+        { name = "friendlyFire", uiName = "Friendly Fire", control = "toggle", default = false },
+    },
+    default = {
+        { name = "Red", color = Color.rgb(1, 0, 0), friendlyFire = false },
+        { name = "Blue", color = Color.rgb(0, 0, 1), friendlyFire = false },
+    },
+    isVisible = function(values) return values.slayerGameType == "teamDeathmatch" end,
 })
 
 Preference.number({
     name = "slayerDeathmatchFragLimit",
     uiName = "Frags to win (Deathmatch)",
-    uiSubcategory = SLAYER_SUBCATEGORY,
+    uiSubcategory = "Deathmatch",
+    uiCategory = SLAYER_CATEGORY,
     default = 10,
     min = -1,
     step = 1,
+    isVisible = function(values) return values.slayerGameType == "deathmatch" end,
 })
 
 Preference.number({
     name = "slayerCTFFLagLimit",
     uiName = "Flags to win (CTF)",
-    uiSubcategory = SLAYER_SUBCATEGORY,
+    uiSubcategory = "Capture the Flag",
+    uiCategory = SLAYER_CATEGORY,
     default = 3,
     min = 1,
     step = 1,
+    isVisible = function(values) return values.slayerGameType == "captureTheFlag" end,
 })
 
 Preference.number({
     name = "slayerLivesAmount",
-    uiName = "Lives amount (Last Man Standing)",
-    uiSubcategory = SLAYER_SUBCATEGORY,
+    uiName = "Lives amount",
+    uiSubcategory = "Rounds",
+    uiCategory = SLAYER_CATEGORY,
     default = -1,
     min = -1,
     step = 1,
