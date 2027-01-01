@@ -11,7 +11,6 @@ Preference.number({
     suffix = "s",
 })
 
-
 Preference.dropdown({
     name = "slayerGameType",
     uiSubcategory = "Rounds",
@@ -47,15 +46,24 @@ Preference.list({
     isVisible = function(values) return values.slayerGameType == "teamDeathmatch" end,
 })
 
+Preference.toggle({
+    name = "slayerRecolorTorso",
+    uiName = "Recolor Torso by Team",
+    uiSubcategory = "Team Deathmatch",
+    uiCategory = SLAYER_CATEGORY,
+    default = true,
+    isVisible = function(values) return values.slayerGameType == "teamDeathmatch" end,
+})
+
 Preference.number({
     name = "slayerDeathmatchFragLimit",
-    uiName = "Frags to win (Deathmatch)",
-    uiSubcategory = "Deathmatch",
+    uiName = "Frags to win (TDM/Deathmatch)",
+    uiSubcategory = "General",
     uiCategory = SLAYER_CATEGORY,
     default = 10,
     min = -1,
     step = 1,
-    isVisible = function(values) return values.slayerGameType == "deathmatch" end,
+    isVisible = function(values) return values.slayerGameType == "deathmatch" or values.slayerGameType == "teamDeathmatch" end,
 })
 
 Preference.number({

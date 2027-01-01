@@ -93,6 +93,24 @@ function teamDeathmatch:Reset()
 
         return hook(self)
     end)
+
+    Client.RespawnPlayer:Connect("SlayerAssignTeamColor", "after", function (hook, player)
+        if not Preference.slayerRecolorTorso:Get() then
+            return hook(player)
+        end
+        local client = hook.inputs[1]
+        print("Recoloring player...")
+        print(player)
+
+        local torsoSocket = client:GetPlayerEntity().Avatar:GetSocketEntities().TorsoSocket
+        local torsoChildren = torsoSocket.Children:Get()
+
+        for _, child in torsoChildren do
+            child.Tint = Tint.new(client.slayerTeamColor)
+        end
+
+        return hook(player)
+    end)
 end
 
 setmetatable(teamDeathmatch, Slayer.GamemodeMT)
