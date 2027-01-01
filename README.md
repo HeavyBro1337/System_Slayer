@@ -8,6 +8,10 @@ An advanced mini-game system for freebuild.
 * Round system
 * Team spawners - Adds team spawners to the bricks catalog!
 
+# Installing
+
+Download this repo or clone it directly to the game's mod folder. Enable it in the server settings and you're good to go.
+
 # How to use it
 
 ## Starting
