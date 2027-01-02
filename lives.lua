@@ -6,6 +6,10 @@ Client.RespawnPlayer:Connect("SlayerRegistration", "after", function (hook: Hook
     return hook(self)
 end)
 Entity.ShowDeathMessage:Connect("SlayerScore", "after", function (hook: HookRunner, self: Entity, damage: Damage?, client: Client?)
+    if not Slayer:IsRoundCurrentlyGoing() then
+        return hook(self, damage, client)
+    end
+    
     local killer = hook.inputs[2].attackerClient
     killer.score += 1
     return hook(self, damage, client)
