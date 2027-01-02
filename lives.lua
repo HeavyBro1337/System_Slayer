@@ -5,11 +5,18 @@ Client.RespawnPlayer:Connect("SlayerRegistration", "after", function (hook: Hook
 
     return hook(self)
 end)
+Entity.ShowDeathMessage:Connect("SlayerScore", "after", function (hook: HookRunner, self: Entity, damage: Damage?, client: Client?)
+    local killer = hook.inputs[2].attackerClient
+    killer.score += 1
+    return hook(self, damage, client)
+end)
 
 if Slayer.roundLives < 0 then
     -- We have disabled life system
     return
 end
+
+
 Entity.OnDeath:Connect("SlayerLives", "after", function(hook: HookRunner)
     if not Slayer:IsRoundCurrentlyGoing() then 
         return hook()

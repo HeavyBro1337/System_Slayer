@@ -5,6 +5,7 @@ local teamDeathmatch = {
 }
 
 function teamDeathmatch:CheckProgress(client)
+    print("CheckProgress")
     if not client then return end
     if client.score >= self.fragLimit then
         self:Finish(client)
@@ -20,7 +21,7 @@ function teamDeathmatch:EarlyFinish()
     local winScore = 0
     local bestClient
     for client, isLive in Slayer.currentRoundData.currentPlayers do
-        if isLive then
+        if not isLive then
             continue
         end
         if client.score > winScore then
@@ -74,9 +75,7 @@ function teamDeathmatch:Reset()
     end
 
     Entity.OnDeath:Connect("SlayerDeathmatchMode", "after", function (hook: HookRunner, damage, client)
-        if damage then
-            self:CheckProgress(damage.attackerClient)
-        end
+        self:CheckProgress(hook.inputs[2].attackerClient)
         return hook(damage, client)
     end)
 
