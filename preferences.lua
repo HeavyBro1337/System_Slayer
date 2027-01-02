@@ -1,6 +1,7 @@
 const SLAYER_CATEGORY = "Minigame"
 
-Preference.number({
+Preference.new({
+    control = "number",
     name = "slayerRoundTimeSeconds",
     uiName = "Round Time Limit",
     uiSubcategory = "Rounds",
@@ -11,7 +12,9 @@ Preference.number({
     suffix = "s",
 })
 
-Preference.dropdown({
+Preference.new({
+    control = "dropdown",
+
     name = "slayerGameType",
     uiSubcategory = "Rounds",
     uiCategory = SLAYER_CATEGORY,
@@ -25,7 +28,8 @@ Preference.dropdown({
     },
 })
 
-Preference.list({
+Preference.new({
+    control = "list",
     name = "slayerTeams",
     uiName = "Teams",
     uiCategory = SLAYER_CATEGORY,
@@ -46,7 +50,8 @@ Preference.list({
     isVisible = function(values) return values.slayerGameType == "teamDeathmatch" end,
 })
 
-Preference.toggle({
+Preference.new({
+    control = "toggle",
     name = "slayerRecolorTorso",
     uiName = "Recolor Torso by Team",
     uiSubcategory = "Team Deathmatch",
@@ -55,7 +60,8 @@ Preference.toggle({
     isVisible = function(values) return values.slayerGameType == "teamDeathmatch" end,
 })
 
-Preference.number({
+Preference.new({
+    control = "number",
     name = "slayerDeathmatchFragLimit",
     uiName = "Frags to win (TDM/Deathmatch)",
     uiSubcategory = "General",
@@ -66,7 +72,8 @@ Preference.number({
     isVisible = function(values) return values.slayerGameType == "deathmatch" or values.slayerGameType == "teamDeathmatch" end,
 })
 
-Preference.number({
+Preference.new({
+    control = "number",
     name = "slayerCTFFLagLimit",
     uiName = "Flags to win (CTF)",
     uiSubcategory = "Capture the Flag",
@@ -77,7 +84,8 @@ Preference.number({
     isVisible = function(values) return values.slayerGameType == "captureTheFlag" end,
 })
 
-Preference.number({
+Preference.new({
+    control = "number",
     name = "slayerLivesAmount",
     uiName = "Lives amount",
     uiSubcategory = "Rounds",

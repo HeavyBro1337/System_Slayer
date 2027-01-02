@@ -11,7 +11,7 @@ local function teamsDropDown()
     return result
 end
 
-brickComponent({
+brickComponentType({
     name = "SlayerTeamSpawner",
     uiName = "Team Spawner",
     icon = "box",
@@ -19,8 +19,7 @@ brickComponent({
     fields = {
         { name = "enabled", uiName = "Enabled", control = "toggle", default = true, },
         { name = "targetTeam", uiName = "Target Team", control = "dropdown", options = teamsDropDown(), default = teamsDropDown()[1].value },
-    }
-}, {
+    },
     OnEnable = function (self)
         Slayer.TeamSpawners = Slayer.TeamSpawners or {}
         Slayer.TeamSpawners[self.targetTeam] = Slayer.TeamSpawners[self.targetTeam] or {}
@@ -50,14 +49,15 @@ brickComponent({
 })
 
 local teamSpawnPointPrefab = BrickPrefab.new({
+    bricks = {
         {
             shape = Base.BrickShape.octagon,
             size = BrickVec3.new(20, 2, 20),
             SlayerTeamSpawner = BrickComponents.SlayerTeamSpawner.new(),
             material = BrickMaterial.blink,
-        },
-}, {
-    takesPaint = true
+        }
+    },
+    usePaint = true,
 })
 
 local teamSpawnPoint = brickTemplate({
