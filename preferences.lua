@@ -94,3 +94,27 @@ Preference.new({
     min = -1,
     step = 1,
 })
+
+Preference.new({
+    control = "button",
+    name = "slayerStartRound",
+    uiName = "Slayer Round",
+    uiSubcategory = "General",
+    uiCategory = SLAYER_CATEGORY,
+    buttonText = "Start",
+    isVisible = function ()
+        return not Slayer:IsRoundCurrentlyGoing()
+    end
+})
+
+Preference.new({
+    control = "button",
+    name = "slayerStopRound",
+    uiName = "Slayer Round",
+    uiSubcategory = "General",
+    uiCategory = SLAYER_CATEGORY,
+    buttonText = "Stop",
+    isVisible = function ()
+        return Slayer:IsRoundCurrentlyGoing()
+    end
+})

@@ -56,7 +56,7 @@ function Slayer:Stop()
         self.roundSchedule = nil
     end
     self.currentRoundData.status = "stopped"
-    
+    if not self.countdownSchedules then return end
     for message,_ in self.countdownSchedules do
         for _, cd in self.countdownSchedules[message] do
             if cd then
@@ -125,6 +125,18 @@ function Slayer:Start()
 end
 Preference.Apply:Connect("Slayer", "after", function (hook, values)
     Slayer:Refresh()
+    return hook(values)
+end)
+
+Preferences.slayerStartRound.Change:Connect("SlayerStartRound", "after", function (hook: HookRunner, values)
+    Slayer:Start()
+    
+    return hook(values)
+end)
+
+Preferences.slayerStopRound.Change:Connect("SlayerStopRound", "after", function (hook: HookRunner, values)
+    Slayer:Stop()
+    
     return hook(values)
 end)
 
