@@ -57,9 +57,10 @@ function teamDeathmatch:Reset()
 
         local t = teams[currentTeam]
 
-        if t.maxPlayers then
+        if t.maxPlayers > 0 then
             while t.playerCount and t.playerCount >= t.maxPlayers do
                 currentTeam = currentTeam % maxTeams + 1
+                t = teams[currentTeam]
             end
         end
         t.playerCount = if t.playerCount then t.playerCount + 1 else 1
