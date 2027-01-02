@@ -75,6 +75,7 @@ function teamDeathmatch:Reset()
     end
 
     Entity.OnDeath:Connect("SlayerDeathmatchMode", "after", function (hook: HookRunner, damage, client)
+        if Slayer:GetRoundStatus() == "stopped" then return hook(damage, client) end
         self:CheckProgress(hook.inputs[2].attackerClient)
         return hook(damage, client)
     end)
@@ -97,6 +98,8 @@ function teamDeathmatch:Reset()
     end)
 
     Client.RespawnPlayer:Connect("SlayerAssignTeamColor", "after", function (hook, player)
+        if Slayer:GetRoundStatus() == "stopped" then return hook(player) end
+        
         if not Preferences.slayerRecolorTorso:Get() then
             return hook(hook.inputs[1])
         end
