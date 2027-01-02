@@ -43,7 +43,7 @@ function Slayer:MarkDeadPlayer(c: Client)
 
     for _, isLive in self.currentRoundData.currentPlayers do
         if isLive then
-            continue
+            return
         end
         self.OnRoundEndedEarly()
         self:End()
